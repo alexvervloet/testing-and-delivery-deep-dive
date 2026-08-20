@@ -38,3 +38,13 @@
 - **Next time:** write out `n`, the one-based rank, the zero-based index, and the
   selected value when reviewing percentile examples. Include non-one-origin data
   so rank and value cannot be conflated.
+
+## Check standards before turning a simplification into a rejection
+
+- **Expected:** duplicate normalized package names in `pylock.toml` would always
+  be ambiguous and should fail the teaching audit.
+- **Actual:** the PyPA specification permits multiple entries for one package
+  when their markers or sources narrow to one installable entry.
+- **Next time:** distinguish a format's legal representational variants from
+  exact duplicate records. State what the teaching implementation does not
+  resolve, but do not reject valid standard behavior merely to simplify it.
