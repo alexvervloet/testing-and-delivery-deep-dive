@@ -108,7 +108,9 @@ def audit_pylock(lock: dict[str, Any], policy: LockPolicy) -> LockDecision:
         vcs = package.get("vcs")
         if policy.require_immutable_vcs and isinstance(vcs, dict):
             commit_id = vcs.get("commit-id")
-            if not isinstance(commit_id, str) or not re.fullmatch(r"[0-9a-fA-F]{40,64}", commit_id):
+            if not isinstance(commit_id, str) or not re.fullmatch(
+                r"[0-9a-fA-F]{40,64}", commit_id
+            ):
                 violations.append(f"package {name} VCS commit-id is not immutable")
 
     required = {normalize_name(name) for name in policy.required_packages}
