@@ -18,7 +18,7 @@ class LoadTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             nearest_rank_percentile((), 0.95)
         self.assertEqual(7.0, nearest_rank_percentile((7.0,), 0.95))
-        self.assertEqual(19.0, nearest_rank_percentile(tuple(range(20)), 0.95))
+        self.assertEqual(18.0, nearest_rank_percentile(tuple(range(20)), 0.95))
         self.assertEqual(20.0, nearest_rank_percentile(tuple(range(1, 21)), 1.0))
 
     def test_summary_uses_span_not_absolute_finish_time(self) -> None:
