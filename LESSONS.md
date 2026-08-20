@@ -29,3 +29,12 @@
   a zero-test command still exited successfully.
 - **Next time:** create `tests/__init__.py` before the first test file and always
   wrap discovery with an explicit `countTestCases() > 0` assertion in CI.
+
+## Translate one-based percentile ranks before indexing
+
+- **Expected:** nearest-rank p95 over values 0 through 19 would select 19.
+- **Actual:** `ceil(0.95 * 20)` is one-based rank 19, which is zero-based index 18;
+  the implementation was correct and the hand-written test expectation was not.
+- **Next time:** write out `n`, the one-based rank, the zero-based index, and the
+  selected value when reviewing percentile examples. Include non-one-origin data
+  so rank and value cannot be conflated.
