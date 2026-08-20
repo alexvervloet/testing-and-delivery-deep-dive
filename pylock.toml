@@ -1,0 +1,8 @@
+lock-version = "1.0"
+environments = ["python_version >= '3.11'"]
+requires-python = ">=3.11"
+extras = []
+dependency-groups = []
+default-groups = []
+created-by = "testing-and-delivery-deep-dive 0.1.0"
+packages = []
