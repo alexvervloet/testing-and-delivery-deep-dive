@@ -36,6 +36,21 @@ class SecurityTests(unittest.TestCase):
 
         self.assertEqual(("missing scanner: code",), decision.violations)
 
+    def test_unknown_severity_fails_closed_rather_than_downgrading(self) -> None:
+        finding = SecurityFinding("VENDOR-9", "dependency", "severe", package="lib-b")
+        observations = (
+            ScannerObservation("dependencies", "abc123", True, (finding,)),
+            self.clean("secrets"),
+            self.clean("code"),
+        )
+
+        decision = evaluate_security(self.policy, observations)
+
+        self.assertFalse(decision.passed)
+        self.assertEqual(
+            ("finding VENDOR-9 has unknown severity severe",), decision.violations
+        )
+
     def test_policy_blocks_finding_without_input_expected_label(self) -> None:
         finding = SecurityFinding("CVE-EXAMPLE", "dependency", "critical", package="lib-a")
         observations = (
