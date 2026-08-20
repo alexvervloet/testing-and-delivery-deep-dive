@@ -142,8 +142,11 @@ python examples/05_load_testing.py
 ```
 
 The same events are shifted one hour on the monotonic timeline. Duration-derived
-measurements remain unchanged, which is a unit-sensitive metamorphic check. Policy
-equality passes; only a value beyond a bound fails.
+measurements survive the shift, which is a unit-sensitive metamorphic check. They do
+not survive it bit for bit: adding 3,600 to each timestamp costs low-order bits, so
+the example prints the actual drift against a named tolerance rather than asserting
+equality it cannot demonstrate. The error rate is a ratio of counts and is exactly
+equal. Policy equality passes; only a value beyond a bound fails.
 
 ## 7. Fault tests, retries, and idempotency
 

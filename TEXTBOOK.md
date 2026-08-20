@@ -174,7 +174,12 @@ error_rate = failed_requests / number_of_requests
 
 `span_s` is a duration. It is not the absolute final timestamp. Shifting every
 timestamp by a constant must not change any derived duration or rate. The test suite
-checks that metamorphic relationship.
+checks that metamorphic relationship with `assertAlmostEqual`, and the example prints
+the observed drift, because the relation is invariance rather than bit equality. The
+shift perturbs the low-order bits of a float, so a metamorphic assertion over floats
+has to state its tolerance. Claiming exact equality while the printed values differ
+would be the same self-certifying move this course rejects everywhere else. Counting
+ratios such as the error rate are exact and can be compared with `==`.
 
 Nearest-rank percentile selection is:
 
