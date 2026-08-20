@@ -2,9 +2,11 @@
 
 The scripted writer can fail before or after committing a side effect. A failure
 after commit models the dangerous case where the client did not receive the
-response and retries. Idempotency records are bounded by ``max_keys``; eviction
-means an extremely late retry can produce another side effect, which is why a
-production retention window must exceed the supported retry horizon.
+response and retries. An after-commit fault applies on the deduplicated path too,
+so a run can lose several responses in a row and still commit one effect.
+Idempotency records are bounded by ``max_keys``; eviction means an extremely late
+retry can produce another side effect, which is why a production retention window
+must exceed the supported retry horizon.
 """
 
 from __future__ import annotations
@@ -96,7 +98,13 @@ class ScriptedWriter:
 
         if self._idempotent and idempotency_key in self._receipts:
             self._receipts.move_to_end(idempotency_key)
-            return self._receipts[idempotency_key]
+            receipt = self._receipts[idempotency_key]
+            if fault == FaultPoint.AFTER_COMMIT:
+                # A deduplicated reply can be lost just like the first one. No new
+                # effect is committed, so the effect count stays flat across the
+                # loss; that flatness is the property idempotency actually buys.
+                raise RetryableWriteError("deduplicated response lost after commit")
+            return receipt
 
         receipt = f"write-{len(self._effects) + 1}"
         self._effects.append((idempotency_key, payload))

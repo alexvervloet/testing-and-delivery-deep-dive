@@ -81,6 +81,34 @@ class FaultTests(unittest.TestCase):
         self.assertEqual((10, 20), evidence.delays_ms)
         self.assertEqual(0, evidence.side_effects)
 
+    def test_repeated_lost_responses_still_commit_one_effect(self) -> None:
+        writer = ScriptedWriter((FaultPoint.AFTER_COMMIT,) * 3, idempotent=True)
+
+        evidence = run_write_with_retries(
+            writer,
+            idempotency_key="req-6",
+            payload="charge",
+            policy=RetryPolicy(max_attempts=4, initial_delay_ms=10, multiplier=2),
+        )
+
+        self.assertTrue(evidence.succeeded)
+        self.assertEqual(4, evidence.attempts)
+        self.assertEqual(1, evidence.side_effects)
+        self.assertEqual("write-1", evidence.receipt)
+
+    def test_repeated_lost_responses_duplicate_without_idempotency(self) -> None:
+        writer = ScriptedWriter((FaultPoint.AFTER_COMMIT,) * 3, idempotent=False)
+
+        evidence = run_write_with_retries(
+            writer,
+            idempotency_key="req-7",
+            payload="charge",
+            policy=RetryPolicy(max_attempts=4, initial_delay_ms=10, multiplier=2),
+        )
+
+        self.assertTrue(evidence.succeeded)
+        self.assertEqual(4, evidence.side_effects)
+
     def test_idempotency_state_evicts_oldest_key_at_bound(self) -> None:
         writer = ScriptedWriter((), idempotent=True, max_keys=2)
         for key in ("a", "b", "c"):
