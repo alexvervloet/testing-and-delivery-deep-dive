@@ -1,0 +1,34 @@
+"""Lesson 5: a load test turns request events into unit-safe evidence.
+
+Predict: does shifting every timestamp by an hour change throughput or latency?
+Run: ``python examples/05_load_testing.py``
+Inspect: span, requests/second, milliseconds, error ratio, and fixed thresholds.
+Takeaway: absolute clock origin cannot change duration-derived measurements.
+Next: ``examples/06_fault_testing.py`` tests recovery rather than steady state.
+"""
+
+from delivery_engineering.load import LoadPolicy, RequestEvent, evaluate_load, summarize_load
+
+
+events = tuple(
+    RequestEvent(index * 0.05, index * 0.05 + 0.10, succeeded=index != 19)
+    for index in range(20)
+)
+shifted = tuple(
+    RequestEvent(event.started_s + 3_600, event.finished_s + 3_600, event.succeeded)
+    for event in events
+)
+policy = LoadPolicy(
+    min_throughput_rps=15.0,
+    max_p95_latency_ms=120.0,
+    max_error_rate=0.05,
+)
+
+summary = summarize_load(events)
+shifted_summary = summarize_load(shifted)
+decision = evaluate_load(policy, summary)
+
+print("Original:", summary)
+print("Shifted clock, same measurements:", shifted_summary)
+print("Release load gate:", decision)
+print("Takeaway: name and test units before trusting a performance headline.")
