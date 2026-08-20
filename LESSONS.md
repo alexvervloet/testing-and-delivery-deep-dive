@@ -48,3 +48,41 @@
 - **Next time:** distinguish a format's legal representational variants from
   exact duplicate records. State what the teaching implementation does not
   resolve, but do not reject valid standard behavior merely to simplify it.
+
+## Print the tolerance when a metamorphic check runs on floats
+
+- **Expected:** shifting every load-test timestamp by one hour would leave the
+  duration-derived measurements identical, so the example could label the shifted
+  summary "same measurements".
+- **Actual:** adding 3,600 to each timestamp perturbs the low-order bits. The
+  printed values differ at the thirteenth digit, so the lesson asserted an equality
+  the reader could see was false. The test was already honest, using
+  `assertAlmostEqual`; only the learner-facing surface overstated the result.
+- **Next time:** when a metamorphic relation runs on floats, print the observed
+  drift and the tolerance it is compared against. Reserve `==` for exact quantities
+  such as ratios of counts, and say which of the two a given field is.
+
+## Apply a scripted fault on every branch that consumes it
+
+- **Expected:** a fault table indexed by call number would exercise the writer's
+  after-commit failure on every attempt it was scripted for.
+- **Actual:** the idempotent deduplication path returned the cached receipt before
+  reaching the after-commit check. It still advanced the call index, so scripting
+  two lost responses in a row silently discarded the second one and the retry
+  reported success. No test caught it because every test scripted a single fault.
+- **Next time:** if a stimulus table advances on every call, apply it on every
+  branch that call can take, or make the unreachable branches reject the stimulus
+  loudly. Test each fault at length two, not only length one; the second occurrence
+  is what exposes a branch that consumes without acting.
+
+## Mutation probes find documented behavior that no test pins
+
+- **Expected:** a suite with a test file per module and adversarial capstone
+  scenarios would already cover the behavior the textbook describes.
+- **Actual:** seeding fifteen deliberate defects showed thirteen caught and two
+  survivors. Both survivors were behaviors the textbook states outright: unknown
+  scanner severities failing closed, and side effects being counted per invocation
+  rather than per writer. Both were implemented correctly and simply never asserted.
+- **Next time:** treat a sentence in the textbook as a test obligation. Before
+  declaring a lesson finished, mutate the branch that sentence describes and confirm
+  something red appears.
