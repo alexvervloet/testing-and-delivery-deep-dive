@@ -109,6 +109,20 @@ class FaultTests(unittest.TestCase):
         self.assertTrue(evidence.succeeded)
         self.assertEqual(4, evidence.side_effects)
 
+    def test_effects_are_counted_per_invocation_not_per_writer(self) -> None:
+        writer = ScriptedWriter((), idempotent=True)
+
+        first = run_write_with_retries(
+            writer, idempotency_key="req-8", payload="charge", policy=POLICY
+        )
+        second = run_write_with_retries(
+            writer, idempotency_key="req-9", payload="charge", policy=POLICY
+        )
+
+        self.assertEqual(1, first.side_effects)
+        self.assertEqual(1, second.side_effects)
+        self.assertEqual(2, writer.effect_count)
+
     def test_idempotency_state_evicts_oldest_key_at_bound(self) -> None:
         writer = ScriptedWriter((), idempotent=True, max_keys=2)
         for key in ("a", "b", "c"):
