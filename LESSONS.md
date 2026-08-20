@@ -20,3 +20,12 @@
 - **Next time:** use `python3` before the course virtual environment exists, then
   use `.venv/bin/python` after setup. Keep learner-facing commands as `python`
   because activating the documented virtual environment provides that alias.
+
+## Assert that test discovery is nonempty from the first checkpoint
+
+- **Expected:** `python3 -m unittest discover -v` would recurse into the newly
+  created test directory.
+- **Actual:** discovery reported zero tests because `tests/` was not importable;
+  a zero-test command still exited successfully.
+- **Next time:** create `tests/__init__.py` before the first test file and always
+  wrap discovery with an explicit `countTestCases() > 0` assertion in CI.
