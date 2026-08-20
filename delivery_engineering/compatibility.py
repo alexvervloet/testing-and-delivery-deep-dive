@@ -76,7 +76,12 @@ def evaluate_compatibility(
     policy: CompatibilityPolicy,
     candidate: ReleaseCandidate,
 ) -> CompatibilityDecision:
-    """Compare a complete candidate with the approved compatibility policy."""
+    """Compare a complete candidate with the approved compatibility policy.
+
+    The decision checks artifact identity, model capabilities, context capacity
+    in tokens, index schema and dimensions, and the SDK wire-contract version.
+    Every mismatch remains visible rather than selecting one convenient headline.
+    """
 
     if policy.context_headroom_tokens < 0:
         raise ValueError("context_headroom_tokens cannot be negative")
