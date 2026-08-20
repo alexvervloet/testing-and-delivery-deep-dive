@@ -34,7 +34,9 @@ candidate = ReleaseCandidate(
     "responses-v2",
 )
 stale_index = replace(candidate, index=replace(candidate.index, schema_version="chunks-v2"))
+tested_decision = evaluate_compatibility(policy, candidate)
+stale_decision = evaluate_compatibility(policy, stale_index)
 
-print("Tested tuple:", evaluate_compatibility(policy, candidate))
-print("Stale index tuple:", evaluate_compatibility(policy, stale_index))
+print("Tested tuple:", tested_decision)
+print("Stale index tuple:", stale_decision)
 print("Takeaway: do not hand deployment an artifact different from the tested tuple.")
