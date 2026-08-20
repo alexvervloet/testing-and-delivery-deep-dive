@@ -64,12 +64,32 @@ class LockingTests(unittest.TestCase):
 
         self.assertIn(f"missing environment: {self.environment}", decision.violations)
 
-    def test_duplicate_normalized_names_are_ambiguous(self) -> None:
-        self.lock["packages"].append(dict(self.lock["packages"][0], name="example.client"))
+    def test_exact_duplicate_entries_are_ambiguous(self) -> None:
+        self.lock["packages"].append(dict(self.lock["packages"][0]))
 
         decision = audit_pylock(self.lock, self.policy)
 
-        self.assertIn("package example-client has duplicate lock entries", decision.violations)
+        self.assertIn(
+            "package example-client has an exact duplicate lock entry",
+            decision.violations,
+        )
+
+    def test_marker_variants_for_one_package_are_allowed(self) -> None:
+        variant = dict(self.lock["packages"][0], marker="sys_platform == 'win32'")
+        self.lock["packages"][0]["marker"] = "sys_platform != 'win32'"
+        self.lock["packages"].append(variant)
+
+        self.assertTrue(audit_pylock(self.lock, self.policy).reproducible)
+
+    def test_package_names_must_be_normalized(self) -> None:
+        self.lock["packages"][0]["name"] = "Example.Client"
+
+        decision = audit_pylock(self.lock, self.policy)
+
+        self.assertIn(
+            "package name Example.Client is not normalized as example-client",
+            decision.violations,
+        )
 
     def test_name_normalization_matches_python_rules(self) -> None:
         self.assertEqual("example-client", normalize_name("Example.Client"))
