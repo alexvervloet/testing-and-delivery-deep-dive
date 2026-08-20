@@ -1,4 +1,8 @@
-# Testing and Delivery for Senior AI Engineers
+# Chapter 23: The Evidence a Release Owes
+
+*This is the textbook chapter for the Testing and Delivery deep dive, a bonus that
+slots in after Evals (5) and Production (8). The [README](README.md) is the lab
+manual; this is the lecture.*
 
 This text explains the engineering models behind the runnable lessons. Read a
 chapter, predict the example, run it, then inspect the corresponding module and
