@@ -96,7 +96,12 @@ def summarize_load(events: tuple[RequestEvent, ...]) -> LoadSummary:
 
 
 def evaluate_load(policy: LoadPolicy, summary: LoadSummary) -> LoadDecision:
-    """Compare observed load measurements with fixed release thresholds."""
+    """Compare observed load measurements with fixed release thresholds.
+
+    Throughput is a minimum, while p95 latency and error ratio are maxima.
+    Equality passes at all three boundaries. Reasons retain both observed and
+    required values with their units so callers do not reinterpret the result.
+    """
 
     violations: list[str] = []
     if summary.throughput_rps < policy.min_throughput_rps:
