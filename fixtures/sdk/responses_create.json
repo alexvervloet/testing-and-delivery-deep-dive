@@ -1,0 +1,30 @@
+{
+  "request": {
+    "model": "model-a",
+    "input": [
+      {
+        "role": "user",
+        "content": "What is the refund window?"
+      }
+    ]
+  },
+  "response": {
+    "id": "resp_fixture_001",
+    "output": [
+      {
+        "type": "message",
+        "text": "The example policy allows refunds within 30 days."
+      }
+    ],
+    "usage": {
+      "input_tokens": 9,
+      "output_tokens": 11
+    }
+  },
+  "metadata": {
+    "contract": "responses.create@1",
+    "recorded_at": "2026-08-20T00:00:00Z",
+    "source_revision": "sdk-fixture-v1",
+    "redaction": "synthetic-no-secrets"
+  }
+}
