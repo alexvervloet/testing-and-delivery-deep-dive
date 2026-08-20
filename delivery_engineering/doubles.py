@@ -67,7 +67,12 @@ class DeterministicModelFake:
         return self._call_count
 
     def generate(self, prompt: str) -> str:
-        """Record a prompt and apply one scripted outcome or lookup behavior."""
+        """Record a prompt and apply one scripted outcome or lookup behavior.
+
+        Scripted responses and errors are consumed once. After the script is
+        exhausted, exact prompt lookup or the fixed fallback supplies behavior;
+        no assertion or expected test value is accepted by this method.
+        """
 
         self._call_count += 1
         self._history.append(ModelCall(prompt=prompt))
