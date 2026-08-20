@@ -9,6 +9,7 @@ or evaluate environment-marker expressions; production installers must do both.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 from re import fullmatch
 from typing import Any
 
@@ -83,12 +84,20 @@ def audit_pylock(lock: dict[str, Any], policy: LockPolicy) -> LockDecision:
         return LockDecision(False, tuple(violations + ["packages must be an array"]))
 
     by_name: dict[str, list[dict[str, Any]]] = {}
+    seen_entries: set[str] = set()
     for package in packages:
         if not isinstance(package, dict) or not isinstance(package.get("name"), str):
             violations.append("every package must have a string name")
             continue
-        name = normalize_name(package["name"])
+        raw_name = package["name"]
+        name = normalize_name(raw_name)
+        if raw_name != name:
+            violations.append(f"package name {raw_name} is not normalized as {name}")
         by_name.setdefault(name, []).append(package)
+        signature = json.dumps(package, sort_keys=True, default=str)
+        if signature in seen_entries:
+            violations.append(f"package {name} has an exact duplicate lock entry")
+        seen_entries.add(signature)
         version = package.get("version")
         if version is not None and (
             not isinstance(version, str) or not version or any(c in version for c in "*<>=!~")
@@ -107,8 +116,4 @@ def audit_pylock(lock: dict[str, Any], policy: LockPolicy) -> LockDecision:
     required = {normalize_name(name) for name in policy.required_packages}
     for name in sorted(required - set(by_name)):
         violations.append(f"required package {name} is not locked")
-    for name, entries in sorted(by_name.items()):
-        if len(entries) > 1:
-            violations.append(f"package {name} has duplicate lock entries")
-
     return LockDecision(reproducible=not violations, violations=tuple(violations))
