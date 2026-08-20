@@ -28,7 +28,11 @@ result = run_integer_property(
     seed=11,
     cases=100,
 )
+replay = run_integer_property(
+    integers(-250, 250), output_stays_in_contract, seed=result.seed, cases=100
+)
 
 print(result)
 print("Reproduced minimal witness:", result.minimal_failure)
+print("Same seed, same trace:", replay == result)
 print("Takeaway: a shrunk counterexample explains more than a random failure does.")
