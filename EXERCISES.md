@@ -102,9 +102,11 @@ python examples/06_fault_testing.py
 Predict the side-effect count for each writer. Then:
 
 1. Move the fault before commit and compare both writers.
-2. Exhaust all three attempts and verify the delay schedule is 25 ms then 50 ms.
-3. Set `max_keys=2`, write keys A, B, C, then retry A. Explain the fourth effect.
-4. Choose an idempotency retention duration for a queued job system and justify it
+2. Exhaust all four attempts and verify the delay schedule is 25, 50, then 100 ms.
+3. Raise `lost_responses` above the attempt budget. Explain why the idempotent
+   writer now fails without ever committing a second effect.
+4. Set `max_keys=2`, write keys A, B, C, then retry A. Explain the fourth effect.
+5. Choose an idempotency retention duration for a queued job system and justify it
    from actual retry and redelivery horizons.
 
 ## 7. Artifact compatibility

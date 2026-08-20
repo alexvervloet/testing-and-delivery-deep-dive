@@ -220,6 +220,12 @@ performing the effect again.
 The retry trace includes attempts, planned delay in milliseconds, eventual result,
 and the observed side-effect count. A success response alone is insufficient.
 
+A lost response is not a one-time event. The reply carrying the deduplicated
+receipt can be lost on exactly the same path as the original, so the course writer
+applies an after-commit fault on the deduplicated branch too. The resulting shape is
+the point of the chapter: with idempotency the effect count stays flat no matter how
+many replies are lost, and without it the count rises once per retry.
+
 The course writer retains a bounded least-recently-used set of keys. This avoids
 unbounded memory, but eviction is a correctness boundary: a retry after eviction can
 create a new effect. Production storage therefore needs a documented retention time

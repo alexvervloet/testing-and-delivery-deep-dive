@@ -160,9 +160,11 @@ python examples/06_fault_testing.py
 
 The example applies the same after-commit fault to idempotent and non-idempotent
 writers. Both eventually return success, but only the idempotent path records one
-durable effect. Idempotency records are bounded by `max_keys`; an evicted key can no
-longer deduplicate a very late retry. A production retention window must exceed the
-supported retry horizon.
+durable effect. Repeating the fault separates them further: the deduplicated reply
+can be lost too, so as losses climb from one to three the idempotent effect count
+stays at one while the non-idempotent count reaches four. Idempotency records are
+bounded by `max_keys`; an evicted key can no longer deduplicate a very late retry.
+A production retention window must exceed the supported retry horizon.
 
 ## 8. Prompt, model, index, and SDK compatibility
 
