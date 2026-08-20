@@ -118,7 +118,12 @@ def run_write_with_retries(
     payload: str,
     policy: RetryPolicy,
 ) -> RetryEvidence:
-    """Run a bounded retry state machine and observe its actual side effects."""
+    """Run a bounded retry state machine and observe its actual side effects.
+
+    The function records planned delays instead of sleeping. It measures durable
+    effects before and after this invocation, so eventual response success cannot
+    conceal a duplicate commit caused by an ambiguous after-commit failure.
+    """
 
     starting_effects = writer.effect_count
     delays: list[int] = []
