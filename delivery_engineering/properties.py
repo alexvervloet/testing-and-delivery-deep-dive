@@ -76,7 +76,12 @@ def run_integer_property(
     cases: int,
     max_shrink_candidates: int = 10_000,
 ) -> PropertyResult:
-    """Run up to ``cases`` stimuli and shrink the first observed failure."""
+    """Run up to ``cases`` stimuli and shrink the first observed failure.
+
+    The seeded generator supplies candidate values while ``invariant`` supplies
+    the independent correctness rule. Execution stops at the first failure so
+    its case index and shrink trace remain reproducible.
+    """
 
     if cases < 1:
         raise ValueError("cases must be positive")
