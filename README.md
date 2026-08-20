@@ -208,9 +208,9 @@ python examples/09_ci_matrix.py
 ```
 
 The matrix policy lists exact supported cells independently from observed workflow
-jobs. A missing minimum-runtime cell fails even if every newer job is green. Exact
-duplicate observations are rejected because cherry-picking a convenient rerun can
-hide flakiness.
+jobs. A missing minimum-runtime cell fails even if every newer job is green. Any
+repeat observation of a required cell is rejected, identical or not, because
+choosing between a red run and a green rerun is how flakiness gets hidden.
 
 ## 11. Security scanning as bounded evidence
 
