@@ -80,7 +80,8 @@ class DeterministicModelFake:
             outcome = self._scripted.popleft()
             if outcome.error is not None:
                 raise ScriptedModelError(outcome.error)
-            assert outcome.text is not None
+            if outcome.text is None:  # Unreachable; asserts vanish under -O.
+                raise ScriptedModelError("scripted outcome carried neither text nor error")
             return outcome.text
         return self._responses.get(prompt, self._fallback)
 
