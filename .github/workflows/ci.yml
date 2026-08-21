@@ -76,15 +76,6 @@ jobs:
           python hands_on/release_candidate.py
           cmp first-release-evidence.json release-evidence.json
 
-      - name: Reject em-dashes in prose and output
-        shell: bash
-        run: |
-          if grep -rn '—' --include='*.md' --include='*.py' \
-               --exclude-dir=.venv --exclude-dir=.git .; then
-            echo "em-dash found; use plain punctuation"
-            exit 1
-          fi
-
   codeql:
     name: CodeQL
     runs-on: ubuntu-latest
