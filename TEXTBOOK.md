@@ -9,7 +9,7 @@ chapter, predict the example, run it, then inspect the corresponding module and
 tests. The code stays deliberately small so policy, observations, state, units,
 and causal evidence remain visible.
 
-## 1. A release is a claim supported by several kinds of evidence
+## 23.1 A release is a claim supported by several kinds of evidence
 
 An AI system has conventional software behavior and probabilistic product behavior.
 One test family cannot cover both.
@@ -45,7 +45,7 @@ Assign each evidence class an owner, a freshness window, an authoritative workfl
 and a failure escalation path. Store policy in reviewed configuration rather than
 constructing it from recent workflow results.
 
-## 2. SDK contracts and fixture discipline
+## 23.2 SDK contracts and fixture discipline
 
 A fixture is a captured observation. A contract is a maintained requirement. They
 change for different reasons and should live in different objects, preferably with
@@ -86,7 +86,7 @@ implement JSON Schema composition, numeric formats, streaming protocols, HTTP
 headers, or semantic value constraints. Use a schema validator or generated client
 contract suite for those, but preserve the same independence rule.
 
-## 3. Property testing and fuzzing
+## 23.3 Property testing and fuzzing
 
 Example-based tests choose both the input and expected output. Property tests choose
 an invariant, then let a generator explore inputs. Fuzzing often emphasizes crashes,
@@ -131,7 +131,7 @@ stateful rules. Keep failing seeds in CI and convert important failures into nam
 regression cases. Bound input size and test time so a generator cannot become a
 denial of service against the build.
 
-## 4. Deterministic mocks, stubs, and fakes
+## 23.4 Deterministic mocks, stubs, and fakes
 
 Terminology varies, but three roles are useful:
 
@@ -164,7 +164,7 @@ as an integer, but memory use for history is bounded. Reset clears observed hist
 and the count; consumed scripted faults remain consumed. Replaying them would make
 reset mean two unrelated things.
 
-## 5. Load evidence and dimensional analysis
+## 23.5 Load evidence and dimensional analysis
 
 A request event records `started_s`, `finished_s`, and success. These are elapsed
 seconds from one monotonic clock. Derived quantities are:
@@ -207,7 +207,7 @@ avoids coordinated omission, separates client and server latency, and exports ra
 events. Monitor queue depth, timeouts, rate limits, GPU or CPU saturation, and token
 throughput. Run long enough to expose memory leaks and thermal or cache effects.
 
-## 6. Fault injection, retries, and idempotency
+## 23.6 Fault injection, retries, and idempotency
 
 Failures occur at different points:
 
@@ -246,7 +246,7 @@ Retry policy needs:
 - idempotency for side effects;
 - retry budgets to stop incident amplification.
 
-## 7. Compatibility is a tuple, not a model name
+## 23.7 Compatibility is a tuple, not a model name
 
 The deployable candidate includes at least:
 
@@ -277,7 +277,7 @@ Compatibility matrices should be generated from approved requirements, not from 
 cross-product of artifacts found in storage. Artifact discovery cannot define which
 combinations the team supports.
 
-## 8. Dependency locking and reproducibility
+## 23.8 Dependency locking and reproducibility
 
 `pyproject.toml` declares project metadata and acceptable dependency constraints.
 `pylock.toml` records a reproducible installation result. In the current PyPA
@@ -303,7 +303,7 @@ obtain the recorded artifact, verify size and digest, and refuse unrecorded inpu
 Locks do not eliminate supply-chain risk. They make the selected inputs reviewable
 and repeatable. A locked vulnerable version remains vulnerable until updated.
 
-## 9. CI as executable compatibility evidence
+## 23.9 CI as executable compatibility evidence
 
 A CI matrix should derive from support policy. If metadata promises Python 3.11+, at
 least the minimum and a current supported runtime should execute the real offline
@@ -335,7 +335,7 @@ integration environments, artifact signing, and deployment environment approvals
 Pin third-party actions to reviewed immutable revisions when threat policy requires
 it.
 
-## 10. Security gates and their limits
+## 23.10 Security gates and their limits
 
 Security scanning is a portfolio too:
 
@@ -360,7 +360,7 @@ lag disclosure, generated artifacts can differ from source, and runtime configur
 changes exposure. Phrase the evidence narrowly: named scanners completed on a named
 revision and found no policy-blocking result at that time.
 
-## 11. Staged rollout and rollback
+## 23.11 Staged rollout and rollback
 
 Build-time evidence cannot predict every production interaction. Staged rollout
 limits exposure while collecting runtime evidence.
@@ -393,7 +393,7 @@ availability, configuration compatibility, data migration direction, cache behav
 traffic switching, and operator permissions. Some schema or external side effects
 cannot be rolled back; design forward fixes and feature disablement for those.
 
-## 12. Evidence lineage, freshness, and provenance
+## 23.12 Evidence lineage, freshness, and provenance
 
 Evidence is reusable only when it remains bound to the release subject. The course
 subject includes source revision, prompt/model/index/SDK artifacts, and lock digest.
@@ -429,7 +429,7 @@ provenance adds a defined subject, build definition, run details, and authentica
 builder identity. Signing and verification policy turn that statement into stronger
 supply-chain evidence.
 
-## 13. Reading the capstone as a causal pipeline
+## 23.13 Reading the capstone as a causal pipeline
 
 `default_scenario()` loads candidate artifacts and raw observations. Fixed module
 policies remain outside it. `_run_decisions()` computes twelve real decisions.
