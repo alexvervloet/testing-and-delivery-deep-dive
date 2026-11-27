@@ -204,7 +204,11 @@ Messages signature. That one is loud where it's a `TypeError`, and quiet in the 
 direction: the parameter still works if you route it through `extra_body`, and the
 *server* accepts it on some models and returns a 400 on others. So the same line of
 code is correct, deprecated, or fatal depending on a model id held in configuration,
-which is the §8 failure from the previous paragraph wearing a different hat.
+which is the §8 failure from the previous paragraph wearing a different hat. Two months
+later `anthropic` 2.0 kept the signatures and changed the default API version instead,
+and on that version the server rejects all three knobs on every model. The
+`extra_body` line that had been correct on Haiku became fatal everywhere, with no change
+to the code that sends it. What changed was a header the SDK sets.
 
 The check that catches both is the same one: exercise the release tuple from outside,
 across the versions you claim to support, and assert on a request that actually
